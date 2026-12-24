@@ -392,13 +392,26 @@
       </div>
     </div>
 
-    <!-- Miyo AI Chat Widget -->
+    <!-- Miyo AI Chat Widget (Illustrated Awan Kinton) -->
     <div id="miyo-chat-root">
+      <canvas id="miyo-trail-canvas" class="miyo-trail-canvas" aria-hidden="true"></canvas>
       <div id="miyo-trigger-container">
-        <button id="miyo-trigger-btn" type="button" aria-label="Buka Chat Asisten Miyo">
-          <img src="asset/img/2_20260925_193506_0001.png" alt="Miyo" id="miyo-trigger-cat" width="76" height="76" decoding="async" />
-          <span id="miyo-trigger-text">Tanya Miyo</span>
-          <span class="miyo-unread-badge" id="miyo-unread-badge">1</span>
+        <button
+          id="miyo-trigger-btn"
+          type="button"
+          aria-label="Tanya Miyo — geser untuk memindahkan, klik untuk membuka chat"
+          title="Klik untuk chat · Geser untuk pindah"
+        >
+          <img
+            src="asset/img/miyo-kinton.webp"
+            alt="Miyo"
+            id="miyo-trigger-cat"
+            width="108"
+            height="105"
+            decoding="async"
+            draggable="false"
+          />
+          <span class="miyo-unread-badge" id="miyo-unread-badge" aria-hidden="true"></span>
         </button>
       </div>
 
@@ -406,47 +419,44 @@
         <header class="miyo-header">
           <div class="miyo-header-left">
             <div class="miyo-avatar-wrapper">
-              <img src="asset/img/2_20260925_193506_0001.png" alt="Miyo" class="miyo-avatar-img" width="34" height="34" decoding="async" />
+              <img src="asset/img/miyo-kinton.webp" alt="Miyo" class="miyo-avatar-img" width="28" height="28" decoding="async" />
               <span class="miyo-online-dot" title="Online"></span>
             </div>
-            <div class="miyo-header-text">
-              <h3 id="miyo-title">Asisten Miyo</h3>
-              <p class="miyo-subtitle">Online • Asisten Virtual Bayu Aziz</p>
-            </div>
+            <h3 id="miyo-title">Miyo</h3>
           </div>
           <div class="miyo-header-actions">
-            <button id="miyo-reset-btn" type="button" aria-label="Mulai Ulang Percakapan" title="Reset Chat">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <button id="miyo-reset-btn" type="button" aria-label="Mulai ulang percakapan" title="Reset chat">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
                 <path d="M3 3v5h5"></path>
               </svg>
             </button>
-            <button id="miyo-close-btn" type="button" aria-label="Tutup Chat">&times;</button>
+            <button id="miyo-close-btn" type="button" aria-label="Tutup chat" title="Tutup">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
           </div>
         </header>
 
         <div id="miyo-body" class="miyo-body">
           <div class="miyo-msg miyo-msg-bot" data-miyo-greeting="true">
-            <img src="asset/img/2_20260925_193506_0001.png" alt="Miyo" class="miyo-msg-avatar" width="28" height="28" decoding="async" />
+            <img src="asset/img/miyo-kinton.webp" alt="Miyo" class="miyo-msg-avatar" width="24" height="24" decoding="async" />
             <div class="miyo-bubble">
-              Hai! Aku <b>Miyo</b>, asisten virtual pribadi Bayu Aziz. Senang bertemu kamu! ✨
-              <br /><br />
-              Ada yang ingin kamu ketahui tentang pengalaman logistik, keahlian data, atau proyek AI Bayu?
+              Hai! Aku <b>Miyo</b> ✨ Tanya apa aja soal profil, skill, atau proyek Bayu.
             </div>
           </div>
 
           <div class="miyo-chips-container" id="miyo-chips">
-            <span class="miyo-chip-title">💡 Topik Populer:</span>
-            <div class="miyo-chips-list">
-              <button type="button" class="miyo-chip-btn" data-query="Ceritakan tentang profil dan pengalaman kerja Bayu Aziz">💼 Profil &amp; Pengalaman</button>
-              <button type="button" class="miyo-chip-btn" data-query="Apa saja keahlian, tools data, dan teknologi yang dikuasai Bayu?">🛠️ Tools &amp; Keahlian</button>
-              <button type="button" class="miyo-chip-btn" data-query="Ceritakan tentang proyek RAG Chatbot yang dibuat oleh Bayu Aziz">🤖 Proyek RAG AI</button>
-              <button type="button" class="miyo-chip-btn" data-query="Bagaimana cara menghubungi Bayu Aziz?">📱 Kontak Resmi</button>
-            </div>
+            <button type="button" class="miyo-chip-btn" data-query="Ceritakan tentang profil dan pengalaman kerja Bayu Aziz">Profil</button>
+            <button type="button" class="miyo-chip-btn" data-query="Apa saja keahlian, tools data, dan teknologi yang dikuasai Bayu?">Skills</button>
+            <button type="button" class="miyo-chip-btn" data-query="Ceritakan tentang proyek RAG Chatbot yang dibuat oleh Bayu Aziz">Proyek AI</button>
+            <button type="button" class="miyo-chip-btn" data-query="Bagaimana cara menghubungi Bayu Aziz?">Kontak</button>
           </div>
 
           <div id="miyo-typing-indicator" class="miyo-typing-indicator miyo-hidden">
-            <img src="asset/img/2_20260925_193506_0001.png" alt="Miyo" class="miyo-msg-avatar" width="28" height="28" decoding="async" />
+            <img src="asset/img/miyo-kinton.webp" alt="Miyo" class="miyo-msg-avatar" width="24" height="24" decoding="async" />
             <div class="miyo-typing-bubble">
               <span class="miyo-dot"></span>
               <span class="miyo-dot"></span>
@@ -460,20 +470,17 @@
             <input
               type="text"
               id="miyo-input"
-              placeholder="Tanyakan seputar Bayu, Data, atau AI..."
+              placeholder="Tanya Miyo..."
               autocomplete="off"
               required
             />
-            <button type="submit" id="miyo-send-btn" aria-label="Kirim Pesan">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <button type="submit" id="miyo-send-btn" aria-label="Kirim pesan">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="22" y1="2" x2="11" y2="13"></line>
                 <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
               </svg>
             </button>
           </form>
-          <div class="miyo-powered">
-            Powered by Gemini &amp; Groq • Virtual Rep for Bayu Aziz
-          </div>
         </footer>
       </div>
     </div>
