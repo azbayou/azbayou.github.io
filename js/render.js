@@ -239,8 +239,8 @@ export function renderProjectsSection(data, state, { onEnterGame, onOpenLightbox
       let actionHtml = '';
       if (linkUrl) {
         actionHtml = isGameLink
-          ? `<button type="button" class="project-link" style="background:none;border:0;padding:0;cursor:pointer;" data-enter-game>${escapeHtml(linkLabel || 'Open')} ↗</button>`
-          : `<a class="project-link" href="${escapeHtml(linkUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(linkLabel || 'View Project')} ↗</a>`;
+          ? `<button type="button" class="project-link" style="background:none;border:0;padding:0;cursor:pointer;" data-enter-game>${escapeHtml(linkLabel || 'Open')}</button>`
+          : `<a class="project-link" href="${escapeHtml(linkUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(linkLabel || 'View Project')}</a>`;
       } else if (linkLabel) {
         actionHtml = `<span class="project-lock">${escapeHtml(linkLabel)}</span>`;
       }
@@ -403,7 +403,7 @@ export function renderContact(data, state, { onOpenCv, onEnterGame }) {
     linksEl.innerHTML = links
       .map(
         (l) =>
-          `<a class="social-pill" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)} ↗</a>`,
+          `<a class="social-pill" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)}</a>`,
       )
       .join('');
   }
@@ -416,7 +416,6 @@ export function renderContact(data, state, { onOpenCv, onEnterGame }) {
            <span class="feature-row-title">Curriculum Vitae</span>
            <span class="feature-row-sub">View or download latest PDF versions</span>
          </span>
-         <span class="feature-arrow">↗</span>
        </button>`,
     ];
 
@@ -429,7 +428,6 @@ export function renderContact(data, state, { onOpenCv, onEnterGame }) {
              <span class="feature-row-title">${escapeHtml(f.features_name)}</span>
              <span class="feature-row-sub">Interactive app</span>
            </span>
-           <span class="feature-arrow">↗</span>
          </a>`,
       );
     }
@@ -440,7 +438,6 @@ export function renderContact(data, state, { onOpenCv, onEnterGame }) {
            <span class="feature-row-title">Bayu’s Profile Land</span>
            <span class="feature-row-sub">Descend back into the 2D village game</span>
          </span>
-         <span class="feature-arrow">↓</span>
        </button>`,
     );
 
@@ -489,7 +486,7 @@ export function renderCvList(cvItems) {
         ${
           viewUrl
             ? `<div class="cv-actions">
-                 <a class="btn-secondary btn-sm" href="${escapeHtml(viewUrl)}" target="_blank" rel="noopener noreferrer">Preview ↗</a>
+                 <a class="btn-secondary btn-sm" href="${escapeHtml(viewUrl)}" target="_blank" rel="noopener noreferrer">Preview</a>
                  <a class="btn-primary btn-sm" href="${escapeHtml(downloadUrl)}" target="_blank" rel="noopener noreferrer">Download</a>
                </div>`
             : ''

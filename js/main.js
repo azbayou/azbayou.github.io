@@ -157,7 +157,7 @@ function openLightbox({ src, title = '', link = '', label = 'View Project' }) {
     const safeLink = safeUrl(link);
     if (safeLink) {
       linkEl.href = safeLink;
-      linkEl.textContent = `${label || 'View Project'} ↗`;
+      linkEl.textContent = label || 'View Project';
       linkEl.hidden = false;
     } else {
       linkEl.removeAttribute('href');
