@@ -2,7 +2,7 @@ import { decodeBasicEntities, escapeHtml, safeUrl } from './helpers.js';
 
 const MIYO_API_URL = 'https://profile-miyo-widget.vercel.app/api/chat';
 const MIYO_STORAGE_KEY = 'miyoChatHistory';
-const MIYO_POS_KEY = 'miyoPosition';
+const MIYO_POS_KEY = 'miyoPositionV2';
 const DRAG_THRESHOLD_PX = 6;
 const EDGE_MARGIN = 12;
 const TOP_MARGIN = 76;
@@ -155,8 +155,10 @@ export function initMiyoChat() {
   };
 
   const getDefaultPos = () => {
-    const { w, h } = triggerSize();
-    return clampPos(window.innerWidth - w - 20, window.innerHeight - h - 18);
+    const { h } = triggerSize();
+    const x = Math.max(EDGE_MARGIN, Math.round(window.innerWidth * 0.02));
+    const y = Math.round(window.innerHeight * 0.30 - h / 2);
+    return clampPos(x, y);
   };
 
   let pos = getDefaultPos();
@@ -179,7 +181,8 @@ export function initMiyoChat() {
     const ww = chatWindow.offsetWidth || Math.min(340, vw - 24);
     const wh = chatWindow.offsetHeight || Math.min(440, vh - 110);
 
-    let left = pos.x + tw - ww;
+    const isLeftHalf = pos.x + tw / 2 < vw / 2;
+    let left = isLeftHalf ? pos.x : pos.x + tw - ww;
     left = Math.min(Math.max(EDGE_MARGIN, left), Math.max(EDGE_MARGIN, vw - ww - EDGE_MARGIN));
 
     const spaceAbove = pos.y - TOP_MARGIN - 10;
@@ -196,7 +199,7 @@ export function initMiyoChat() {
       originY = 'top';
     }
 
-    const originX = pos.x + tw / 2 < vw / 2 ? 'left' : 'right';
+    const originX = isLeftHalf ? 'left' : 'right';
     chatWindow.style.left = `${Math.round(left)}px`;
     chatWindow.style.top = `${Math.round(top)}px`;
     chatWindow.style.transformOrigin = `${originX} ${originY}`;
