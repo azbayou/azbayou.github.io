@@ -414,7 +414,6 @@ export function renderContact(data, state, { onOpenCv, onEnterGame }) {
       `<button type="button" class="feature-row" data-open-cv>
          <span>
            <span class="feature-row-title">Curriculum Vitae</span>
-           <span class="feature-row-sub">View or download latest PDF versions</span>
          </span>
        </button>`,
     ];
@@ -426,7 +425,6 @@ export function renderContact(data, state, { onOpenCv, onEnterGame }) {
         `<a class="feature-row" href="${escapeHtml(fUrl)}" target="_blank" rel="noopener noreferrer">
            <span>
              <span class="feature-row-title">${escapeHtml(f.features_name)}</span>
-             <span class="feature-row-sub">Interactive app</span>
            </span>
          </a>`,
       );
@@ -436,7 +434,6 @@ export function renderContact(data, state, { onOpenCv, onEnterGame }) {
       `<button type="button" class="feature-row" data-enter-game>
          <span>
            <span class="feature-row-title">Bayu’s Profile Land</span>
-           <span class="feature-row-sub">Descend back into the 2D village game</span>
          </span>
        </button>`,
     );

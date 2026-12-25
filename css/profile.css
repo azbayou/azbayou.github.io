@@ -2119,3 +2119,429 @@ html[data-theme='dark'] .filter-tab.is-active .filter-count {
   font-size: 11.5px;
   color: var(--text-muted);
 }
+
+/* =========================================================
+   Opsi C: Depth Cards + Sky Shift Parallax (Classic View Only)
+   Preserves existing visual design identically; motion only.
+   ========================================================= */
+html[data-view='classic'] .sky-world:not(.is-diving) .hero-backdrop-img {
+  transform: translate3d(var(--px-sky-x, 0px), var(--px-sky-y, 0px), 0) scale(1.08);
+  transform-origin: center center;
+  will-change: transform;
+  transition: filter 420ms ease;
+}
+
+html[data-view='classic'] .sky-world:not(.is-diving) .hero-backdrop-storm {
+  transition: opacity 720ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html[data-view='classic'] .hero-top {
+  transform: translate3d(0, var(--px-hero-y, 0px), 0);
+  opacity: var(--px-hero-opacity, 1);
+  will-change: transform, opacity;
+}
+
+@media (min-width: 901px) {
+  html[data-view='classic'] .projects-grid .project-card:nth-child(odd) {
+    translate: 0 calc(var(--px-proj-stagger, 0px) * -0.35);
+  }
+
+  html[data-view='classic'] .projects-grid .project-card:nth-child(even) {
+    translate: 0 var(--px-proj-stagger, 0px);
+  }
+}
+
+.timeline-rail {
+  overflow: hidden;
+}
+
+html[data-view='classic'] .timeline-rail::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, var(--accent-primary), var(--accent-warm));
+  box-shadow: 0 0 10px var(--accent-glow);
+  transform-origin: top center;
+  transform: scaleY(var(--rail-progress, 0));
+  will-change: transform;
+}
+
+html[data-view='classic'] .timeline-item::before {
+  transition: box-shadow 260ms ease, transform 260ms ease;
+}
+
+html[data-view='classic'] .timeline-item.is-rail-active::before {
+  transform: scale(1.15);
+  box-shadow: 0 0 0 5px var(--accent-soft), 0 0 14px var(--accent-glow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-view='classic'] .sky-world:not(.is-diving) .hero-backdrop-img {
+    transform: scale(1);
+    will-change: auto;
+  }
+
+  html[data-view='classic'] .hero-top {
+    transform: none;
+    opacity: 1;
+    will-change: auto;
+  }
+
+  html[data-view='classic'] .projects-grid .project-card:nth-child(odd),
+  html[data-view='classic'] .projects-grid .project-card:nth-child(even) {
+    translate: none;
+  }
+
+  html[data-view='classic'] .timeline-rail::after {
+    transform: scaleY(1);
+    will-change: auto;
+  }
+}
+
+/* =========================================================
+   Open-Air Horizon Rule (5A) — Classic View
+   Scoped to Classic View so Gate, modals & widgets stay intact.
+   ========================================================= */
+html[data-view='classic'][data-theme='light'] {
+  --oa-ink: #ffffff;
+  --oa-ink-soft: rgba(244, 248, 255, 0.94);
+  --oa-ink-muted: rgba(226, 236, 255, 0.84);
+  --oa-accent: #fde68a;
+  --oa-accent-strong: #fef08a;
+  --oa-rule: rgba(255, 255, 255, 0.34);
+  --oa-mist: linear-gradient(180deg, rgba(18, 34, 70, 0.50) 0%, rgba(18, 34, 70, 0.22) 72%, rgba(18, 34, 70, 0.03) 100%);
+  --oa-mist-hover: linear-gradient(180deg, rgba(18, 34, 70, 0.62) 0%, rgba(18, 34, 70, 0.30) 74%, rgba(18, 34, 70, 0.06) 100%);
+  --oa-mist-metrics: radial-gradient(ellipse 95% 88% at 50% 50%, rgba(18, 34, 70, 0.48) 0%, rgba(18, 34, 70, 0.20) 68%, rgba(18, 34, 70, 0.04) 100%);
+  --oa-sub: rgba(18, 34, 70, 0.34);
+  --oa-shadow-text: 0 2px 16px rgba(12, 24, 56, 0.78), 0 1px 4px rgba(12, 24, 56, 0.65);
+}
+
+html[data-view='classic'][data-theme='dark'] {
+  --oa-ink: #ffffff;
+  --oa-ink-soft: rgba(232, 238, 248, 0.90);
+  --oa-ink-muted: rgba(203, 213, 225, 0.76);
+  --oa-accent: #e2c57e;
+  --oa-accent-strong: #f0d797;
+  --oa-rule: rgba(226, 232, 240, 0.26);
+  --oa-mist: linear-gradient(180deg, rgba(8, 14, 28, 0.60) 0%, rgba(8, 14, 28, 0.28) 72%, rgba(8, 14, 28, 0.04) 100%);
+  --oa-mist-hover: linear-gradient(180deg, rgba(8, 14, 28, 0.72) 0%, rgba(8, 14, 28, 0.38) 74%, rgba(8, 14, 28, 0.08) 100%);
+  --oa-mist-metrics: radial-gradient(ellipse 95% 88% at 50% 50%, rgba(7, 13, 26, 0.58) 0%, rgba(7, 13, 26, 0.28) 68%, rgba(7, 13, 26, 0.05) 100%);
+  --oa-sub: rgba(10, 17, 34, 0.42);
+  --oa-shadow-text: 0 2px 18px rgba(3, 8, 20, 0.85), 0 1px 4px rgba(3, 8, 20, 0.75);
+}
+
+/* Hero title warm luminous accent */
+html[data-view='classic'] .accent-gradient {
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+  color: var(--oa-accent-strong);
+  filter: none;
+  text-shadow: var(--oa-shadow-text);
+}
+
+/* Open-Air floating metrics strip */
+html[data-view='classic'] .metrics-grid {
+  gap: 0;
+  border-top: 1px solid var(--oa-rule);
+  border-bottom: 1px solid var(--oa-rule);
+  background: var(--oa-mist-metrics);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  padding: 8px 0;
+}
+
+html[data-view='classic'] .metric-card {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 20px 26px;
+}
+
+html[data-view='classic'] .metric-card:hover {
+  border-color: var(--oa-rule);
+  box-shadow: none;
+}
+
+@media (min-width: 901px) {
+  html[data-view='classic'] .metric-card + .metric-card {
+    border-left: 1px solid var(--oa-rule);
+  }
+}
+
+@media (max-width: 900px) {
+  html[data-view='classic'] .metric-card + .metric-card {
+    border-top: 1px solid var(--oa-rule);
+  }
+}
+
+html[data-view='classic'] .metric-label {
+  color: var(--oa-accent);
+  text-shadow: var(--oa-shadow-text);
+}
+
+html[data-view='classic'] .metric-value {
+  color: var(--oa-ink);
+  font-size: 1.65rem;
+  text-shadow: var(--oa-shadow-text);
+}
+
+html[data-view='classic'] .metric-desc {
+  color: var(--oa-ink-soft);
+  text-shadow: var(--oa-shadow-text);
+}
+
+/* Feathered horizon sheets inside Classic Sections (5A) */
+html[data-view='classic'] .classic-sections .cloud-card {
+  background: var(--oa-mist);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border: 0;
+  border-top: 1px solid var(--oa-rule);
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--oa-ink);
+  text-shadow: var(--oa-shadow-text);
+  transition: background 220ms ease, border-color 220ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-view='classic'] .classic-sections .cloud-card:hover {
+  background: var(--oa-mist-hover);
+  border-top-color: var(--oa-accent);
+  box-shadow: none;
+}
+
+html[data-view='classic'] .classic-sections .project-card:hover,
+html[data-view='classic'] .classic-sections .timeline-item:hover,
+html[data-view='classic'] .classic-sections .contact-card:hover {
+  transform: translateY(-2px);
+}
+
+/* Timeline rail & dot harmony */
+html[data-view='classic'] .classic-sections .timeline-item {
+  border-left: 0;
+}
+
+html[data-view='classic'] .classic-sections .timeline-item:hover {
+  border-top-color: var(--oa-accent);
+}
+
+html[data-view='classic'] .timeline-rail::after {
+  background: linear-gradient(180deg, var(--oa-accent-strong), var(--oa-accent));
+  box-shadow: 0 0 10px rgba(226, 197, 126, 0.35);
+}
+
+html[data-view='classic'] .timeline-item::before {
+  background: var(--oa-accent);
+  border-color: rgba(10, 17, 34, 0.7);
+  box-shadow: 0 0 0 4px rgba(226, 197, 126, 0.16);
+}
+
+html[data-view='classic'] .timeline-item.is-rail-active::before {
+  box-shadow: 0 0 0 5px rgba(226, 197, 126, 0.22), 0 0 14px rgba(226, 197, 126, 0.45);
+}
+
+/* Skills Accordion */
+html[data-view='classic'] .skills-folder-toolbar {
+  background: var(--oa-sub);
+  border-bottom: 1px solid var(--oa-rule);
+}
+
+html[data-view='classic'] .skills-folder-summary,
+html[data-view='classic'] .skill-count,
+html[data-view='classic'] .skill-folder-chevron,
+html[data-view='classic'] .skill-folder-icon {
+  color: var(--oa-ink-muted);
+}
+
+html[data-view='classic'] .skill-folder-title,
+html[data-view='classic'] .skill-folder-trigger {
+  color: var(--oa-ink);
+  text-shadow: var(--oa-shadow-text);
+}
+
+html[data-view='classic'] .skill-folder:not(:first-child) {
+  border-top: 1px solid var(--oa-rule);
+}
+
+html[data-view='classic'] .skill-folder-trigger:hover,
+html[data-view='classic'] .skill-folder.is-open .skill-folder-trigger {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+html[data-view='classic'] .skill-folder.is-open .skill-folder-icon,
+html[data-view='classic'] .skill-folder.is-open .skill-folder-chevron {
+  color: var(--oa-accent);
+}
+
+html[data-view='classic'] .skills-toggle-all {
+  border: 1px solid var(--oa-rule);
+  background: transparent;
+  color: var(--oa-accent);
+  border-radius: 2px;
+  text-shadow: none;
+}
+
+html[data-view='classic'] .skills-toggle-all:hover {
+  border-color: var(--oa-accent);
+  color: var(--oa-accent-strong);
+}
+
+/* Chips & Filter Tabs */
+html[data-view='classic'] .classic-sections .chip {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--oa-rule);
+  border-radius: 2px;
+  color: var(--oa-ink-soft);
+  text-shadow: none;
+}
+
+html[data-view='classic'] .classic-sections .chip-accent {
+  color: var(--oa-accent);
+  background: transparent;
+  border: 1px solid var(--oa-accent);
+  border-radius: 2px;
+}
+
+html[data-view='classic'] .classic-sections .chip-more-btn {
+  color: var(--oa-accent);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--oa-rule);
+  border-radius: 2px;
+  text-shadow: none;
+}
+
+html[data-view='classic'] .classic-sections .chip-more-btn:hover {
+  border-color: var(--oa-accent);
+}
+
+html[data-view='classic'] .filter-tab {
+  border-radius: 2px;
+  background: var(--oa-sub);
+  border: 1px solid var(--oa-rule);
+  color: var(--oa-ink-soft);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+html[data-view='classic'] .filter-tab:hover {
+  border-color: var(--oa-accent);
+  color: var(--oa-ink);
+}
+
+html[data-view='classic'] .filter-tab .filter-count {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--oa-ink);
+  border-radius: 2px;
+}
+
+html[data-view='classic'] .filter-tab.is-active {
+  background: var(--oa-accent);
+  color: #0c1424;
+  border-color: var(--oa-accent);
+  font-weight: 700;
+}
+
+html[data-view='classic'] .filter-tab.is-active .filter-count {
+  background: rgba(12, 20, 36, 0.18);
+  color: #0c1424;
+}
+
+/* Projects */
+html[data-view='classic'] .project-media {
+  border-bottom: 1px solid var(--oa-rule);
+  background: var(--oa-sub);
+}
+
+html[data-view='classic'] .project-media-placeholder {
+  background: linear-gradient(135deg, var(--oa-sub), transparent);
+}
+
+html[data-view='classic'] .placeholder-code {
+  color: var(--oa-accent);
+}
+
+html[data-view='classic'] .placeholder-label,
+html[data-view='classic'] .project-title,
+html[data-view='classic'] .timeline-role,
+html[data-view='classic'] .card-heading,
+html[data-view='classic'] .email-value,
+html[data-view='classic'] .feature-row-title {
+  color: var(--oa-ink);
+}
+
+html[data-view='classic'] .project-overview,
+html[data-view='classic'] .timeline-desc,
+html[data-view='classic'] .card-text,
+html[data-view='classic'] .empty-state {
+  color: var(--oa-ink-soft);
+}
+
+html[data-view='classic'] .timeline-org,
+html[data-view='classic'] .card-kicker,
+html[data-view='classic'] .project-link,
+html[data-view='classic'] .read-more-btn,
+html[data-view='classic'] .feature-arrow {
+  color: var(--oa-accent);
+}
+
+html[data-view='classic'] .project-link:hover,
+html[data-view='classic'] .read-more-btn:hover {
+  color: var(--oa-accent-strong);
+}
+
+html[data-view='classic'] .project-footer {
+  border-top: 1px solid var(--oa-rule);
+}
+
+html[data-view='classic'] .project-lock,
+html[data-view='classic'] .email-label,
+html[data-view='classic'] .feature-row-sub {
+  color: var(--oa-ink-muted);
+}
+
+/* Timeline period badge */
+html[data-view='classic'] .timeline-period {
+  border-radius: 2px;
+  border: 1px solid var(--oa-rule);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--oa-ink-soft);
+  text-shadow: none;
+}
+
+/* Contact inner controls */
+html[data-view='classic'] .email-box,
+html[data-view='classic'] .feature-row {
+  border-radius: 0;
+  border: 0;
+  border-top: 1px solid var(--oa-rule);
+  border-bottom: 1px solid var(--oa-rule);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--oa-ink);
+  text-shadow: var(--oa-shadow-text);
+}
+
+html[data-view='classic'] .feature-row:hover {
+  border-top-color: var(--oa-accent);
+  border-bottom-color: var(--oa-accent);
+  background: rgba(255, 255, 255, 0.11);
+}
+
+html[data-view='classic'] .social-pill,
+html[data-view='classic'] .classic-sections .btn-secondary {
+  border-radius: 2px;
+  border: 1px solid var(--oa-rule);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--oa-ink);
+  text-shadow: none;
+}
+
+html[data-view='classic'] .social-pill:hover,
+html[data-view='classic'] .classic-sections .btn-secondary:hover {
+  border-color: var(--oa-accent);
+  color: var(--oa-accent);
+}

@@ -9,6 +9,7 @@ import {
   shouldPlayCloudEntry,
 } from './helpers.js';
 import { initMiyoChat } from './miyo.js';
+import { ClassicParallaxController } from './parallax.js';
 import {
   renderContact,
   renderCvList,
@@ -30,6 +31,7 @@ const state = {
 
 let cloudCurtain = null;
 let stormLightning = null;
+let classicParallax = null;
 let revealObserver = null;
 
 function showToast(message) {
@@ -195,7 +197,10 @@ function renderAll(data) {
   renderProjectsSection(data, state, {
     onEnterGame: enterVillageGame,
     onOpenLightbox: openLightbox,
-    onObserve: observeReveals,
+    onObserve: () => {
+      observeReveals();
+      classicParallax?.refresh();
+    },
   });
   renderTimeline('experience-list', data.experiences, { isEducation: false });
   renderTimeline('education-list', data.education, { isEducation: true });
@@ -205,6 +210,7 @@ function renderAll(data) {
   });
   renderCvList(data.cv);
   observeReveals();
+  classicParallax?.refresh();
 }
 
 function wireControls() {
@@ -238,6 +244,7 @@ function wireControls() {
   const enterClassicProfile = (scrollTargetId = null) => {
     document.documentElement.dataset.view = 'classic';
     observeReveals();
+    classicParallax?.activate();
     if (scrollTargetId) {
       requestAnimationFrame(() => {
         document.getElementById(scrollTargetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -333,12 +340,16 @@ function init() {
   const curtainCanvas = document.getElementById('curtain-canvas');
   cloudCurtain = new CloudCurtainController({ container: curtainRoot, canvas: curtainCanvas });
   stormLightning = new StormLightningController(document.getElementById('storm-lightning-layer'));
+  classicParallax = new ClassicParallaxController();
 
   const hashId = (window.location.hash || '').replace(/^#/, '');
   const isClassicHash = ['skills', 'projects', 'experience', 'contact'].includes(hashId);
   document.documentElement.dataset.view = isClassicHash ? 'classic' : 'gate';
 
   applyTheme(initialTheme, { withFlash: false });
+  if (isClassicHash) {
+    classicParallax.activate();
+  }
 
   // Load cached data immediately & refresh live from Google Sheets CMS
   const syncPill = document.getElementById('sync-pill');
