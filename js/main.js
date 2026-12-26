@@ -252,6 +252,29 @@ function wireControls() {
     }
   };
 
+  const enterGateView = () => {
+    document.documentElement.dataset.view = 'gate';
+    classicParallax?.deactivate();
+    document.querySelectorAll('[data-section]').forEach((link) => {
+      link.classList.remove('is-active');
+    });
+    const mMenu = document.getElementById('mobile-menu');
+    const mBtn = document.getElementById('mobile-menu-btn');
+    if (mMenu && mBtn) {
+      mMenu.hidden = true;
+      mBtn.setAttribute('aria-expanded', 'false');
+    }
+    if (window.location.hash) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+    window.scrollTo(0, 0);
+  };
+
+  document.querySelector('.brand-link')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    enterGateView();
+  });
+
   document.getElementById('classic-profile-btn')?.addEventListener('click', () => {
     enterClassicProfile(null);
   });

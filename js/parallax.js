@@ -249,6 +249,17 @@ export class ClassicParallaxController {
     this._schedule();
   }
 
+  deactivate() {
+    this._cancelRaf();
+    this.targetScrollY = 0;
+    this.smoothScrollY = 0;
+    this.targetMouseX = 0;
+    this.targetMouseY = 0;
+    this.smoothMouseX = 0;
+    this.smoothMouseY = 0;
+    this._resetStyles();
+  }
+
   destroy() {
     this.destroyed = true;
     this._cancelRaf();
