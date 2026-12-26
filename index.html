@@ -124,6 +124,22 @@
         <div class="nav-actions">
           <button
             type="button"
+            id="music-toggle"
+            class="music-toggle"
+            aria-label="Ambient music player"
+            aria-expanded="false"
+            aria-controls="music-popover"
+            title="Ambient music"
+          >
+            <span class="music-eq" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
+          </button>
+
+          <button
+            type="button"
             id="theme-toggle"
             class="weather-toggle"
             aria-label="Switch weather theme"
@@ -158,6 +174,57 @@
               <line x1="4" x2="20" y1="17" y2="17"></line>
             </svg>
           </button>
+
+          <div id="music-popover" class="music-popover" role="region" aria-label="Music player controls" hidden>
+            <div class="music-popover-head">
+              <div class="music-meta">
+                <div id="music-badge" class="music-badge">Daylight Theme</div>
+                <div id="music-title" class="music-title">The View From Seven</div>
+              </div>
+              <button type="button" id="music-close-btn" class="music-close-btn" aria-label="Close music player" title="Close">✕</button>
+            </div>
+            <div class="music-controls-row">
+              <div class="music-transport">
+                <button type="button" id="music-prev-btn" class="music-ctrl-btn" aria-label="Previous track" title="Previous track">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <rect x="4" y="5" width="2.5" height="14" rx="1"></rect>
+                    <polygon points="19 5 9 12 19 19 19 5"></polygon>
+                  </svg>
+                </button>
+                <button type="button" id="music-play-btn" class="music-play-btn" aria-label="Play music" title="Play">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                  </svg>
+                </button>
+                <button type="button" id="music-next-btn" class="music-ctrl-btn" aria-label="Next track" title="Next track">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <rect x="17.5" y="5" width="2.5" height="14" rx="1"></rect>
+                    <polygon points="5 5 15 12 5 19 5 5"></polygon>
+                  </svg>
+                </button>
+              </div>
+              <div class="music-volume-wrap">
+                <button type="button" id="music-mute-btn" class="music-mute-btn" aria-label="Mute music" title="Mute">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                  </svg>
+                </button>
+                <input
+                  type="range"
+                  id="music-volume"
+                  class="music-volume-slider"
+                  min="0"
+                  max="100"
+                  value="55"
+                  aria-label="Music volume"
+                />
+                <span id="music-volume-value" class="music-volume-value">55%</span>
+              </div>
+            </div>
+            <div id="music-status-hint" class="music-status-hint" hidden>Tap anywhere or press Play to start</div>
+          </div>
         </div>
       </div>
 

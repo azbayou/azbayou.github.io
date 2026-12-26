@@ -9,6 +9,7 @@ import {
   shouldPlayCloudEntry,
 } from './helpers.js';
 import { initMiyoChat } from './miyo.js';
+import { SkyMusicPlayer } from './musicPlayer.js';
 import { ClassicParallaxController } from './parallax.js';
 import {
   renderContact,
@@ -32,6 +33,7 @@ const state = {
 let cloudCurtain = null;
 let stormLightning = null;
 let classicParallax = null;
+let musicPlayer = null;
 let revealObserver = null;
 
 function showToast(message) {
@@ -77,6 +79,7 @@ function applyTheme(nextTheme, { withFlash = false } = {}) {
   }
 
   stormLightning?.setTheme(safeTheme);
+  musicPlayer?.setTheme(safeTheme, { immediate: !withFlash });
 
   if (withFlash) {
     if (isDark) stormLightning?.triggerBurst();
@@ -177,6 +180,7 @@ function closeLightbox() {
 }
 
 function enterVillageGame() {
+  musicPlayer?.fadeOutForNavigation(500);
   if (cloudCurtain) {
     cloudCurtain.playClose(
       state.theme,
@@ -313,6 +317,7 @@ function wireControls() {
   if (menuBtn && menu) {
     menuBtn.addEventListener('click', () => {
       const nextHidden = !menu.hidden;
+      if (!nextHidden) musicPlayer?.setPopoverOpen(false);
       menu.hidden = nextHidden;
       menuBtn.setAttribute('aria-expanded', String(!nextHidden));
     });
@@ -345,6 +350,7 @@ function wireControls() {
     if (e.key === 'Escape') {
       closeCvModal();
       closeLightbox();
+      musicPlayer?.setPopoverOpen(false);
     }
   });
 }
@@ -364,6 +370,17 @@ function init() {
   cloudCurtain = new CloudCurtainController({ container: curtainRoot, canvas: curtainCanvas });
   stormLightning = new StormLightningController(document.getElementById('storm-lightning-layer'));
   classicParallax = new ClassicParallaxController();
+  musicPlayer = new SkyMusicPlayer({
+    initialTheme,
+    onOpenPopover: () => {
+      const mMenu = document.getElementById('mobile-menu');
+      const mBtn = document.getElementById('mobile-menu-btn');
+      if (mMenu && mBtn && !mMenu.hidden) {
+        mMenu.hidden = true;
+        mBtn.setAttribute('aria-expanded', 'false');
+      }
+    },
+  });
 
   const hashId = (window.location.hash || '').replace(/^#/, '');
   const isClassicHash = ['skills', 'projects', 'experience', 'contact'].includes(hashId);
@@ -387,6 +404,7 @@ function init() {
 
   renderAll(initialData);
   wireControls();
+  musicPlayer.init();
   setupScrollSpy();
   initMiyoChat();
 
